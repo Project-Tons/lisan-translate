@@ -7,6 +7,17 @@ const path = require('path');
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
+const API_KEY = process.env.LISAN_API_KEY || '';
+const TRUST_PROXY = !!process.env.TRUST_PROXY;
+const ALLOWED_ORIGINS = new Set(
+  (process.env.ALLOWED_ORIGINS || '')
+    .split(',')
+    .map((s) => s.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+);
+
+const RATE_PER_MINUTE = 20;
+const RATE_PER_DAY = 300;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -47,6 +58,74 @@ function decodeEntities(s) {
     .replace(/&gt;/g, '>')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&');
+}
+
+function clientIP(req) {
+  if (TRUST_PROXY) {
+    const xff = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    if (xff) return xff;
+  }
+  return req.socket.remoteAddress || 'unknown';
+}
+
+function originOf(req) {
+  const origin = String(req.headers.origin || '').replace(/\/+$/, '');
+  return origin || null;
+}
+
+function originAllowed(req) {
+  const origin = originOf(req);
+  if (!origin) return false;
+  try {
+    const host = new URL(origin).host;
+    return host === req.headers.host || ALLOWED_ORIGINS.has(origin);
+  } catch (e) {
+    return false;
+  }
+}
+
+function authorize(req) {
+  if (originOf(req)) return originAllowed(req);
+  if (!API_KEY) return true;
+  return String(req.headers['x-lisan-key'] || '') === API_KEY;
+}
+
+function corsHeaders(req) {
+  const headers = {
+    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Lisan-Key',
+    Vary: 'Origin',
+  };
+  const origin = originOf(req);
+  if (origin && originAllowed(req)) headers['Access-Control-Allow-Origin'] = origin;
+  return headers;
+}
+
+const rate = new Map();
+
+function rateLimited(ip) {
+  const now = Date.now();
+  let entry = rate.get(ip);
+  if (!entry) {
+    entry = { minuteStart: now, minuteCount: 0, dayStart: now, dayCount: 0 };
+    rate.set(ip, entry);
+  }
+  if (now - entry.minuteStart >= 60000) {
+    entry.minuteStart = now;
+    entry.minuteCount = 0;
+  }
+  if (now - entry.dayStart >= 86400000) {
+    entry.dayStart = now;
+    entry.dayCount = 0;
+  }
+  entry.minuteCount += 1;
+  entry.dayCount += 1;
+  if (rate.size > 5000) {
+    for (const [key, value] of rate) {
+      if (now - value.minuteStart > 120000) rate.delete(key);
+    }
+  }
+  return entry.minuteCount > RATE_PER_MINUTE || entry.dayCount > RATE_PER_DAY;
 }
 
 async function openAITranslate(base, key, model, q, sl, tl) {
@@ -148,16 +227,14 @@ async function translateOne(q, sl, tl) {
   return out;
 }
 
-function json(res, status, obj) {
+function json(res, status, obj, req) {
   const body = JSON.stringify(obj);
-  res.writeHead(status, {
+  const headers = Object.assign(corsHeaders(req), {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': Buffer.byteLength(body),
     'Cache-Control': 'no-store',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
   });
+  res.writeHead(status, headers);
   res.end(body);
 }
 
@@ -180,17 +257,28 @@ function readBody(req, max) {
 async function handleApi(req, res) {
   const u = new URL(req.url, 'http://localhost');
   if (u.pathname === '/api/health') {
-    return json(res, 200, {
-      ok: true,
-      service: 'lisan',
-      providers: {
-        pollinations: !!process.env.POLLINATIONS_API_KEY,
-        freeinference: !!process.env.FREEINFERENCE_API_KEY,
+    return json(
+      res,
+      200,
+      {
+        ok: true,
+        service: 'lisan',
+        providers: {
+          pollinations: !!process.env.POLLINATIONS_API_KEY,
+          freeinference: !!process.env.FREEINFERENCE_API_KEY,
+        },
+        cached: cache.size,
       },
-      cached: cache.size,
-    });
+      req,
+    );
   }
-  if (u.pathname !== '/api/translate') return json(res, 404, { ok: false, error: 'not found' });
+  if (u.pathname !== '/api/translate') return json(res, 404, { ok: false, error: 'not found' }, req);
+
+  if (!authorize(req)) return json(res, 403, { ok: false, error: 'forbidden' }, req);
+  if (rateLimited(clientIP(req))) {
+    res.setHeader('Retry-After', '60');
+    return json(res, 429, { ok: false, error: 'too many requests' }, req);
+  }
 
   let payload;
   if (req.method === 'GET') {
@@ -203,33 +291,33 @@ async function handleApi(req, res) {
     try {
       payload = JSON.parse(await readBody(req));
     } catch (e) {
-      return json(res, 400, { ok: false, error: 'invalid JSON' });
+      return json(res, 400, { ok: false, error: 'invalid JSON' }, req);
     }
   } else {
-    return json(res, 405, { ok: false, error: 'method not allowed' });
+    return json(res, 405, { ok: false, error: 'method not allowed' }, req);
   }
 
   const { q, sl, tl } = payload || {};
   if (!q || !tl || (typeof q !== 'string' && !Array.isArray(q))) {
-    return json(res, 400, { ok: false, error: 'missing q or tl' });
+    return json(res, 400, { ok: false, error: 'missing q or tl' }, req);
   }
   const source = sl || 'auto';
 
   try {
     if (Array.isArray(q)) {
-      if (q.length > 40) return json(res, 413, { ok: false, error: 'too many segments' });
+      if (q.length > 40) return json(res, 413, { ok: false, error: 'too many segments' }, req);
       const results = [];
       for (let i = 0; i < q.length; i += 4) {
         const batch = q.slice(i, i + 4);
         results.push(...(await Promise.all(batch.map((s) => translateOne(s, source, tl)))));
       }
-      return json(res, 200, { ok: true, results });
+      return json(res, 200, { ok: true, results }, req);
     }
-    if (q.length > 1000) return json(res, 413, { ok: false, error: 'text too long' });
+    if (q.length > 1000) return json(res, 413, { ok: false, error: 'text too long' }, req);
     const translatedText = await translateOne(q, source, tl);
-    return json(res, 200, { ok: true, translatedText });
+    return json(res, 200, { ok: true, translatedText }, req);
   } catch (e) {
-    return json(res, 502, { ok: false, error: e.message, code: e.code || 'network' });
+    return json(res, 502, { ok: false, error: e.message, code: e.code || 'network' }, req);
   }
 }
 
@@ -239,13 +327,13 @@ function serveStatic(req, res) {
   try {
     pathname = decodeURIComponent(u.pathname);
   } catch (e) {
-    return json(res, 400, { ok: false, error: 'bad path' });
+    return json(res, 400, { ok: false, error: 'bad path' }, req);
   }
   if (pathname === '/') pathname = '/index.html';
   const file = path.resolve(ROOT, '.' + pathname);
-  if (!file.startsWith(ROOT + path.sep)) return json(res, 403, { ok: false, error: 'forbidden' });
+  if (!file.startsWith(ROOT + path.sep)) return json(res, 403, { ok: false, error: 'forbidden' }, req);
   fs.stat(file, (err, st) => {
-    if (err || !st.isFile()) return json(res, 404, { ok: false, error: 'not found' });
+    if (err || !st.isFile()) return json(res, 404, { ok: false, error: 'not found' }, req);
     res.writeHead(200, {
       'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
       'Content-Length': st.size,
@@ -258,16 +346,17 @@ function serveStatic(req, res) {
 
 const server = http.createServer((req, res) => {
   if (req.method === 'OPTIONS') {
-    res.writeHead(204, {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type',
-    });
-    return res.end();
+    const pathname = (req.url || '/').split('?')[0];
+    if (pathname.startsWith('/api/')) {
+      if (!originAllowed(req)) return json(res, 403, { ok: false, error: 'forbidden' }, req);
+      res.writeHead(204, corsHeaders(req));
+      return res.end();
+    }
+    return json(res, 404, { ok: false, error: 'not found' }, req);
   }
   const pathname = (req.url || '/').split('?')[0];
   if (pathname.startsWith('/api/')) {
-    handleApi(req, res).catch((e) => json(res, 500, { ok: false, error: e.message, code: 'network' }));
+    handleApi(req, res).catch((e) => json(res, 500, { ok: false, error: e.message, code: 'network' }, req));
   } else serveStatic(req, res);
 });
 

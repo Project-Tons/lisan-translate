@@ -76,6 +76,33 @@ Copy `.env.example` to `.env` and fill in what you want:
 | `POLLINATIONS_MODEL` | Model name for Pollinations |
 | `FREEINFERENCE_API_KEY` | Enables the FreeInference AI translation provider |
 | `FREEINFERENCE_MODEL` | Model name for FreeInference |
+| `LISAN_API_KEY` | Private key for the translation endpoint (see below) |
+| `ALLOWED_ORIGINS` | Comma-separated extra origins allowed to call the API |
+| `TRUST_PROXY` | Set to `1` behind a reverse proxy so rate limits see real IPs |
+
+## Keeping the API yours
+
+`/api/translate` is protected by three layers so visitors of other sites, or
+raw scripts, cannot spend your quota:
+
+1. **Origin check.** Browser calls are accepted only from your own host, or
+   from origins you list in `ALLOWED_ORIGINS` (for example a GitHub Pages
+   front end that talks to your API server).
+2. **Private key.** Requests without a browser origin, such as `curl`, must
+   carry an `X-Lisan-Key` header matching `LISAN_API_KEY` once you set it:
+
+   ```bash
+   curl -X POST http://localhost:3000/api/translate \
+     -H "Content-Type: application/json" \
+     -H "X-Lisan-Key: your-secret" \
+     -d '{"q":"hello","sl":"en","tl":"es"}'
+   ```
+
+3. **Rate limit.** 20 requests per minute and 300 per day per IP. Exceeding
+   either returns `429` with a `Retry-After` header.
+
+Set `LISAN_API_KEY` to a long random string and keep it in `.env` or in your
+host's environment variables. Never put it in front-end code.
 
 ## How translation works
 
