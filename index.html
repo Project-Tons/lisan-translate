@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+  <head>
+    <meta name="referrer" content="no-referrer" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="LISAN is a multilingual workspace for translating texts, conversations and articles. Translate, understand and connect across languages."
+    />
+    <meta name="theme-color" content="#0c0d0e" />
+    <link rel="canonical" href="https://lisan-translate.ct.ws/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LISAN" />
+    <meta property="og:title" content="LISAN | Language, without borders" />
+    <meta
+      property="og:description"
+      content="A multilingual workspace for texts, chats and ideas. Translate, understand and connect."
+    />
+    <meta property="og:url" content="https://lisan-translate.ct.ws/" />
+    <meta property="og:image" content="https://lisan-translate.ct.ws/assets/social-card.png" />
+    <meta property="og:image:secure_url" content="https://lisan-translate.ct.ws/assets/social-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="LISAN translation workspace: Words connect worlds, in texts, chats and topics."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LISAN | Language, without borders" />
+    <meta
+      name="twitter:description"
+      content="A multilingual workspace for texts, chats and ideas. Translate, understand and connect."
+    />
+    <meta name="twitter:image" content="https://lisan-translate.ct.ws/assets/social-card.png" />
+    <title>LISAN | Words without borders</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "LISAN",
+        "url": "https://lisan-translate.ct.ws/",
+        "description": "A multilingual workspace for translating texts, conversations and articles.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "inLanguage": ["en", "ar"],
+        "author": {
+          "@type": "Person",
+          "name": "Project-Tons",
+          "url": "https://jiroot.is-best.net/",
+          "sameAs": ["https://github.com/Project-Tons"]
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#top" aria-label="LISAN home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><b></b></span>
+        <span class="brand-text">
+          <strong>LISAN</strong>
+          <small data-i18n="brand.tagline">Language, without borders.</small>
+        </span>
+      </a>
+      <nav class="nav" id="mainNav">
+        <a href="#workspace" data-i18n="nav.workspace">Workspace</a>
+        <a href="#craft" data-i18n="nav.craft">The craft</a>
+        <a href="#languages" data-i18n="nav.languages">Languages</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="live"
+          ><i class="live-dot"></i><span data-i18n="status.live">All systems live</span></span
+        >
+        <button
+          class="icon-btn"
+          id="themeBtn"
+          data-i18n-title="theme.toggle"
+          data-i18n-aria="theme.toggle"
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10-1.4 1.4"
+            />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+        </button>
+        <button class="locale-btn" id="localeBtn" data-i18n="lang.toggle">العربية</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="eyebrow reveal">
+            <span class="eyebrow-line"></span><span data-i18n="hero.eyebrow">AVAILABLE WORLDWIDE / 2026</span>
+          </div>
+          <h1 class="hero-title reveal">
+            <span data-i18n="hero.title1">Words without</span><br />
+            <em data-i18n="hero.title2">borders.</em>
+          </h1>
+          <p class="hero-lead reveal" data-i18n="hero.lead">
+            A considered workspace for translating texts, conversations and whole topics, across every
+            language, in both directions.
+          </p>
+          <div class="hero-cta reveal">
+            <a class="btn-solid" href="#workspace"
+              ><span data-i18n="hero.cta">Open the translator</span><span class="btn-arrow">↘</span></a
+            >
+            <a class="btn-line" href="#languages"
+              ><span data-i18n="hero.cta2">Explore the languages</span><span class="btn-arrow">↗</span></a
+            >
+          </div>
+          <div class="hero-stats reveal">
+            <div class="stat">
+              <strong id="langStat">140+</strong><span data-i18n="hero.s1">LANGUAGES</span>
+            </div>
+            <div class="stat"><strong>03</strong><span data-i18n="hero.s2">WAYS TO WORK</span></div>
+            <div class="stat">
+              <strong class="stat-text" data-i18n="hero.s3v">Both ways</strong
+              ><span data-i18n="hero.s3">DIRECTION</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-corner" aria-hidden="true">
+          <span data-i18n="hero.scroll">SCROLL TO EXPLORE</span><span class="down-arrow">↓</span>
+        </div>
+        <div class="hero-side" aria-hidden="true">FORM / MEANING / FLOW</div>
+      </section>
+
+      <div class="hello-strip" aria-hidden="true"><div class="hello-track" id="helloTrack"></div></div>
+
+      <section class="section" id="workspace">
+        <div class="section-head reveal">
+          <div class="section-index">
+            <span data-i18n="ws.index">01</span> / <span data-i18n="ws.label">THE WORKSPACE</span>
+          </div>
+          <h2>
+            <span data-i18n="ws.title1">One workspace.</span> <em data-i18n="ws.title2">Three ways in.</em>
+          </h2>
+          <p data-i18n="ws.desc">
+            Pick the shape of what you need to say. Everything below is live, no setup, no keys, no noise.
+          </p>
+        </div>
+
+        <div class="app-shell reveal" id="appShell">
+          <div class="app-top">
+            <div class="app-tabs" role="tablist" id="appTabs">
+              <button class="app-tab is-active" role="tab" aria-selected="true" data-tab="texts">
+                <span class="tab-num">01</span>
+                <span class="tab-main"
+                  ><span data-i18n="tab.texts">Texts</span
+                  ><small data-i18n="tab.texts.sub">A phrase, a letter, a document</small></span
+                >
+              </button>
+              <button class="app-tab" role="tab" aria-selected="false" data-tab="chats">
+                <span class="tab-num">02</span>
+                <span class="tab-main"
+                  ><span data-i18n="tab.chats">Chats</span
+                  ><small data-i18n="tab.chats.sub">Two people, two languages</small></span
+                >
+              </button>
+              <button class="app-tab" role="tab" aria-selected="false" data-tab="topics">
+                <span class="tab-num">03</span>
+                <span class="tab-main"
+                  ><span data-i18n="tab.topics">Topics</span
+                  ><small data-i18n="tab.topics.sub">Articles, essays and notes</small></span
+                >
+              </button>
+            </div>
+            <div class="app-status">
+              <i class="pulse-dot" id="statusDot"></i
+              ><span id="appStatus" data-i18n="status.ready">Ready</span>
+            </div>
+          </div>
+
+          <div class="panel is-active" id="panel-texts" role="tabpanel">
+            <div class="langbar">
+              <button class="lang-btn" id="srcBtn" data-role="source" aria-haspopup="listbox">
+                <span class="lang-caption" data-i18n="tx.source">SOURCE</span>
+                <span class="lang-value"
+                  ><span class="flag" id="srcFlag">AUTO</span><span id="srcName">Auto-detect</span
+                  ><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg
+                ></span>
+              </button>
+              <button
+                class="swap-btn"
+                id="swapBtn"
+                data-i18n-title="tx.swap"
+                data-i18n-aria="tx.swap"
+                title="Swap languages"
+                aria-label="Swap languages"
+              >
+                <svg viewBox="0 0 24 24"><path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4-4m-4 4 4 4" /></svg>
+              </button>
+              <button class="lang-btn" id="tgtBtn" data-role="target" aria-haspopup="listbox">
+                <span class="lang-caption" data-i18n="tx.target">TARGET</span>
+                <span class="lang-value"
+                  ><span class="flag" id="tgtFlag">AR</span><span id="tgtName">Arabic</span
+                  ><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg
+                ></span>
+              </button>
+              <span class="detect-pill" id="detectPill" hidden
+                ><span data-i18n="tx.detected">Detected</span> · <b id="detectedName"></b
+              ></span>
+            </div>
+
+            <div class="text-grid" id="textGrid">
+              <div class="pane pane-input">
+                <div class="pane-head">
+                  <span class="micro" data-i18n="tx.source">SOURCE</span
+                  ><span class="counter" id="charCount">0 characters</span>
+                </div>
+                <textarea
+                  id="sourceText"
+                  spellcheck="false"
+                  data-i18n-ph="tx.placeholder"
+                  placeholder="Type, paste, or drop a text file here…"
+                ></textarea>
+                <div class="pane-foot">
+                  <button class="mini-btn" id="uploadBtn">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 16V4m0 0L8 8m4-4 4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg
+                    ><span data-i18n="tx.upload">Upload file</span>
+                  </button>
+                  <button class="mini-btn" id="sampleBtn">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 3l1.9 5.7L20 10.5l-5.4 2.2L12 19l-2.6-6.3L4 10.5l6.1-1.8z" /></svg
+                    ><span data-i18n="tx.sample">Try a sample</span>
+                  </button>
+                  <button class="mini-btn mini-end" id="clearBtn">
+                    <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg
+                    ><span data-i18n="tx.clear">Clear</span>
+                  </button>
+                </div>
+              </div>
+              <div class="pane pane-output">
+                <div class="pane-head">
+                  <span class="micro" data-i18n="tx.result">RESULT</span
+                  ><span class="counter" id="wordCount">0 words</span>
+                </div>
+                <div class="output-wrap">
+                  <div
+                    class="output-text"
+                    id="outputText"
+                    data-placeholder="Your translation will appear here."
+                    aria-live="polite"
+                  ></div>
+                  <div class="output-skeleton" id="outputSkeleton" hidden>
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="pane-foot">
+                  <button class="mini-btn" id="copyBtn">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="11" height="11" rx="2" />
+                      <path d="M15 5H6a2 2 0 0 0-2 2v9" /></svg
+                    ><span data-i18n="tx.copy">Copy</span>
+                  </button>
+                  <button class="mini-btn" id="speakBtn">
+                    <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9a4 4 0 0 1 0 6" /></svg
+                    ><span data-i18n="tx.speak">Listen</span>
+                  </button>
+                  <button class="mini-btn mini-end" id="downloadBtn">
+                    <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0 4-4m-4 4-4-4M4 20h16" /></svg
+                    ><span data-i18n="tx.download">Download</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button class="btn-primary" id="translateBtn">
+                <svg viewBox="0 0 24 24"><path d="m3 5 6 6-6 6M13 19l4-14 4 14M14 14h6" /></svg>
+                <span data-i18n="tx.translate">Translate</span><span class="kbd">⌘ ↵</span>
+              </button>
+              <span class="action-hint" data-i18n="tx.hint"
+                >Drop a .txt or .md file · Ctrl + ↵ to translate</span
+              >
+            </div>
+
+            <div class="history">
+              <div class="history-head">
+                <span class="micro" data-i18n="tx.history">RECENT</span><span class="rule"></span
+                ><button class="mini-btn" id="clearHistoryBtn" hidden>
+                  <span data-i18n="tx.clear">Clear</span>
+                </button>
+              </div>
+              <div class="history-list" id="historyList"></div>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-chats" role="tabpanel" hidden>
+            <div class="chat-config">
+              <div class="person">
+                <span class="avatar avatar-a">A</span>
+                <div class="person-body">
+                  <span class="micro" data-i18n="ch.a">Person A</span>
+                  <button class="lang-mini" id="chatABtn" data-role="chatA">
+                    <span class="flag" id="chatAFlag">EN</span><span id="chatAName">English</span
+                    ><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="chat-mid">
+                <svg viewBox="0 0 24 24"><path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4-4m-4 4 4 4" /></svg
+                ><span data-i18n="ch.hint">Every message is delivered in both languages, instantly.</span>
+              </div>
+              <div class="person person-right">
+                <div class="person-body">
+                  <span class="micro" data-i18n="ch.b">Person B</span>
+                  <button class="lang-mini" id="chatBBtn" data-role="chatB">
+                    <span class="flag" id="chatBFlag">AR</span><span id="chatBName">Arabic</span
+                    ><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                </div>
+                <span class="avatar avatar-b">B</span>
+              </div>
+            </div>
+
+            <div class="chat-log" id="chatLog"></div>
+
+            <div class="chat-quick">
+              <span class="micro" data-i18n="ch.quick">QUICK PHRASES</span>
+              <div class="chips" id="quickPhrases"></div>
+            </div>
+
+            <div class="chat-composer">
+              <div class="speaker-toggle">
+                <span class="micro" data-i18n="ch.speaking">Speaking as</span
+                ><button id="speakerBtn" class="speaker-pill" data-speaker="A">A</button>
+              </div>
+              <textarea
+                id="chatInput"
+                rows="2"
+                spellcheck="false"
+                data-i18n-ph="ch.placeholder"
+                placeholder="Write a message in your language…"
+              ></textarea>
+              <button class="btn-primary send-btn" id="sendBtn">
+                <span data-i18n="ch.send">Send</span
+                ><svg viewBox="0 0 24 24"><path d="M4 12h15m0 0-6-6m6 6-6 6" /></svg>
+              </button>
+            </div>
+            <div class="chat-actions">
+              <button class="mini-btn" id="exportChatBtn">
+                <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0 4-4m-4 4-4-4M4 20h16" /></svg
+                ><span data-i18n="ch.export">Export chat</span>
+              </button>
+              <button class="mini-btn" id="clearChatBtn">
+                <svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg
+                ><span data-i18n="ch.clear">Clear chat</span>
+              </button>
+              <span class="chat-note" id="chatNote"></span>
+            </div>
+          </div>
+
+          <div class="panel" id="panel-topics" role="tabpanel" hidden>
+            <div class="topic-grid">
+              <div class="topic-source">
+                <div class="topic-label">
+                  <span class="micro" data-i18n="tp.label">STRUCTURED DOCUMENT TRANSLATION</span>
+                </div>
+                <label class="field-label" for="topicTitle" data-i18n="tp.title">Topic title</label>
+                <input
+                  id="topicTitle"
+                  class="topic-title"
+                  type="text"
+                  spellcheck="false"
+                  data-i18n-ph="tp.titlePlaceholder"
+                  placeholder="Give your topic a title…"
+                />
+                <label class="field-label" for="topicBody" data-i18n="tp.body">Body / paragraphs</label>
+                <textarea
+                  id="topicBody"
+                  class="topic-body"
+                  spellcheck="false"
+                  data-i18n-ph="tp.bodyPlaceholder"
+                  placeholder="Paste an article, an essay or your notes. A blank line starts a new paragraph…"
+                ></textarea>
+                <div class="topic-langbar">
+                  <button class="lang-mini" id="topicSrcBtn" data-role="topicSrc">
+                    <span class="flag" id="topicSrcFlag">EN</span><span id="topicSrcName">English</span
+                    ><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                  <svg class="topic-arrow" viewBox="0 0 24 24"><path d="M4 12h16m0 0-5-5m5 5-5 5" /></svg>
+                  <button class="lang-mini" id="topicTgtBtn" data-role="topicTgt">
+                    <span class="flag" id="topicTgtFlag">FR</span><span id="topicTgtName">French</span
+                    ><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+                  </button>
+                </div>
+                <div class="topic-buttons">
+                  <button class="btn-primary" id="translateTopicBtn">
+                    <svg viewBox="0 0 24 24"><path d="m3 5 6 6-6 6M13 19l4-14 4 14M14 14h6" /></svg
+                    ><span data-i18n="tp.button">Translate topic</span>
+                  </button>
+                  <button class="btn-ghost" id="sampleTopicBtn">
+                    <span data-i18n="tp.sample">Load sample topic</span>
+                  </button>
+                </div>
+              </div>
+              <div class="topic-result">
+                <div class="topic-result-head">
+                  <span class="micro" data-i18n="tp.preview">SIDE-BY-SIDE VIEW</span
+                  ><span class="topic-stats" id="topicStats"></span>
+                </div>
+                <div class="topic-preview" id="topicPreview"></div>
+                <div class="glossary-head">
+                  <span class="micro" data-i18n="tp.glossary">KEY TERMS</span><span class="rule"></span>
+                </div>
+                <div class="glossary" id="glossary"></div>
+                <div class="topic-actions">
+                  <button class="mini-btn" id="copyTopicBtn">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="9" y="9" width="11" height="11" rx="2" />
+                      <path d="M15 5H6a2 2 0 0 0-2 2v9" /></svg
+                    ><span data-i18n="tp.copy">Copy translation</span>
+                  </button>
+                  <button class="mini-btn" id="downloadTopicBtn">
+                    <svg viewBox="0 0 24 24"><path d="M12 4v12m0 0 4-4m-4 4-4-4M4 20h16" /></svg
+                    ><span data-i18n="tp.download">Download .txt</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section craft" id="craft">
+        <div class="section-head reveal">
+          <div class="section-index">
+            <span data-i18n="cr.index">02</span> / <span data-i18n="cr.label">THE CRAFT</span>
+          </div>
+          <h2>
+            <span data-i18n="cr.title1">Every detail</span> <em data-i18n="cr.title2">has a purpose.</em>
+          </h2>
+        </div>
+        <dl class="craft-list">
+          <div class="craft-row reveal">
+            <dt data-i18n="cr.c1">Detection</dt>
+            <dd data-i18n="cr.c1d">
+              Script and stop-word analysis names the source language before you have to.
+            </dd>
+          </div>
+          <div class="craft-row reveal">
+            <dt data-i18n="cr.c2">Direction</dt>
+            <dd data-i18n="cr.c2d">
+              Full right-to-left layout, mirrors as the words change. No broken alignment.
+            </dd>
+          </div>
+          <div class="craft-row reveal">
+            <dt data-i18n="cr.c3">Context</dt>
+            <dd data-i18n="cr.c3d">
+              Long texts are split at sentence boundaries, so meaning survives the trip.
+            </dd>
+          </div>
+          <div class="craft-row reveal">
+            <dt data-i18n="cr.c4">Restraint</dt>
+            <dd data-i18n="cr.c4d">
+              Only the words travel. History and preferences stay in your own browser.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section reach" id="languages">
+        <div class="section-head reveal">
+          <div class="section-index">
+            <span data-i18n="lg.index">03</span> / <span data-i18n="lg.label">REACH</span>
+          </div>
+          <h2><span data-i18n="lg.title1">The world,</span> <em data-i18n="lg.title2">in one list.</em></h2>
+          <p data-i18n="lg.desc">
+            From Arabic to Zulu, Amharic to Māori. Search by name, native name or code, then tap to make it
+            your target.
+          </p>
+        </div>
+        <div class="reach-bar reveal">
+          <div class="reach-search">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m16 16 4 4" />
+            </svg>
+            <input
+              id="langSearch"
+              type="search"
+              spellcheck="false"
+              data-i18n-ph="lg.search"
+              placeholder="Search languages…"
+            />
+          </div>
+          <div class="reach-count">
+            <strong id="langCount">0</strong> <span data-i18n="lg.count">languages available</span>
+          </div>
+        </div>
+        <div class="lang-grid reveal" id="langGrid"></div>
+        <p class="reach-hint reveal" data-i18n="t.searchHint">Tap a language to set it as the target.</p>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="about-inner reveal">
+          <div class="section-index">
+            <span data-i18n="ab.index">04</span> / <span data-i18n="ab.label">THE IDEA</span>
+          </div>
+          <h2><span data-i18n="ab.title1">Built with</span> <em data-i18n="ab.title2">intention.</em></h2>
+          <p data-i18n="ab.body">
+            Good software does not need to shout. LISAN is a quiet, deliberate place to be understood,
+            hand-built with HTML, CSS and JavaScript, and open to every script on Earth.
+          </p>
+          <blockquote data-i18n="ab.quote">Less noise. More meaning.</blockquote>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-row">
+        <span class="footer-brand">LISAN<span class="footer-dot">.</span></span
+        ><span data-i18n="footer.note">A quiet tool for a loud world.</span>
+      </div>
+      <div class="footer-row footer-bottom">
+        <span>© 2026 LISAN</span><span data-i18n="footer.made">HAND-BUILT FOR THE WEB</span
+        ><span
+          ><a href="https://github.com/Project-Tons" target="_blank" rel="me noopener">GitHub</a> ·
+          <a href="https://jiroot.is-best.net/" target="_blank" rel="noopener">Projects</a></span
+        >
+        <span>EN / ع</span>
+      </div>
+    </footer>
+
+    <div class="picker-backdrop" id="pickerBackdrop" hidden></div>
+    <div class="picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="pickerTitle" hidden>
+      <div class="picker-head">
+        <div>
+          <span class="micro" id="pickerRoleLabel">TARGET</span>
+          <h3 id="pickerTitle" data-i18n="lp.title">Choose a language</h3>
+        </div>
+        <button class="icon-btn" id="pickerClose" aria-label="Close">✕</button>
+      </div>
+      <div class="picker-search">
+        <svg viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m16 16 4 4" />
+        </svg>
+        <input
+          id="pickerSearch"
+          type="search"
+          spellcheck="false"
+          autocomplete="off"
+          data-i18n-ph="lp.search"
+          placeholder="Search by name, native name or code…"
+        />
+      </div>
+      <div class="picker-list" id="pickerList"></div>
+      <div class="picker-foot">
+        <span data-i18n="lg.rtl">RTL</span> = right-to-left script · <span id="pickerCount">0</span>
+      </div>
+    </div>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <input type="file" id="fileInput" accept=".txt,.md,text/plain,text/markdown" hidden />
+
+    <script src="assets/data.js?v=13" defer></script>
+    <script src="assets/engine.js?v=13" defer></script>
+    <script src="assets/tts.js?v=13" defer></script>
+    <script src="assets/app.js?v=13" defer></script>
+    <script>
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    </script>
+  </body>
+</html>
